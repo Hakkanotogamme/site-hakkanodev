@@ -60,3 +60,48 @@ function syncHeader(){topbar.classList.toggle('on',scrollY>12)}
 window.addEventListener('scroll',syncHeader,{passive:true});syncHeader();
 
 document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{const row=Array.from(document.querySelectorAll('#services details')).find(d=>d.querySelector('[data-type]')?.dataset.type===a.dataset.service);if(row){document.querySelectorAll('#services details').forEach(d=>d.open=d===row);}}));
+
+{
+ const tour=document.querySelector('#tour');
+ const views={
+  Yuki:[['Ordinateur','Révisez votre vocabulaire japonais sur grand écran.'],['Mobile','Profitez de quelques minutes libres pour réviser sur votre téléphone.']],
+  DevisPilot:[['Devis','Préparez votre devis directement chez le client.'],['Suivi','Repérez les paiements en attente depuis l’accueil.'],['Facture','Reprenez les informations du devis pour éviter une deuxième saisie.']],
+  Hakeru:[['Ordinateur','Confiez à un agent le tri des e-mails et la préparation des relances.'],['Mobile','Relisez les propositions et décidez des envois où que vous soyez.']]
+ };
+ tour.querySelector('button').onclick=()=>tour.close();
+ const contact=tour.querySelector('a');
+ contact.onclick=()=>tour.close();
+ document.querySelectorAll('.work article').forEach(card=>{
+  const name=card.querySelector('h3').textContent;
+  const shots=card.querySelector('.shots');
+  const images=shots.querySelectorAll('img');
+  const open=document.createElement('button');
+  open.type='button';
+  open.innerHTML='<span>Voir les écrans ↗</span>';
+  open.setAttribute('aria-label','Voir les écrans de '+name);
+  open.setAttribute('aria-haspopup','dialog');
+  shots.append(open);
+  open.onclick=()=>{
+   tour.querySelector('h3').textContent=name;
+   contact.dataset.type=card.querySelector('a').dataset.type;
+   const picture=tour.querySelector('img');
+   const options=tour.querySelector('.tour-options');
+   const buttons=views[name].map(([label,caption],i)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=label;
+    button.onclick=()=>{
+     picture.src=images[i].src;
+     picture.alt=name+' · '+label;
+     picture.classList.toggle('wide',label==='Ordinateur');
+     tour.querySelector('p').textContent=caption;
+     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    };
+    return button;
+   });
+   options.replaceChildren(...buttons);
+   buttons[0].click();
+   tour.showModal();
+  };
+ });
+}

@@ -340,3 +340,27 @@ form input,form textarea,form select{min-width:0;max-width:100%}
 .work a svg{width:17px}
 @media(max-width:980px){.hero .intro br{display:none}.hero .intro{max-width:42ch}}
 @media(max-width:760px){.hero .intro{max-width:39ch}.work{gap:45px}}
+
+.studio-card{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:clamp(24px,4vw,60px);border:1px solid #ffffff21;border-radius:26px;background:radial-gradient(ellipse at top left,#75ecbb14,transparent 65%),#ffffff03}
+.studio-card p:not(.label){color:#c6d3ce;margin-bottom:18px}
+.studio-card a{color:var(--acc)}
+.shots{position:relative;isolation:isolate}
+.shots:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 0%,#ffffff44,transparent 63%),linear-gradient(transparent 65%,#08052255);z-index:-1}
+.shots button{position:absolute;inset:0;border-radius:inherit;display:flex;align-items:end;justify-content:center;padding:15px}
+.shots button:focus-visible{outline:3px solid white;outline-offset:-4px}
+.shots button span{background:#07120fee;color:white;border:1px solid #fff4;padding:9px 18px;font:500 15px var(--disp);border-radius:40px;box-shadow:0 6px 16px #0003}
+.shots button:hover span{background:var(--acc);color:#07120f}
+@media(prefers-reduced-motion:no-preference){.shots img{transition:scale .45s}.shots:hover img{scale:1.07}}
+html:has(#tour[open]){overflow:hidden}
+#tour{margin:auto;width:min(900px,95vw);max-height:94dvh;padding:clamp(15px,3vw,30px);border-radius:22px;border:1px solid #fff3;background:#0d1917;color:white;text-align:center;overscroll-behavior:contain}
+#tour::backdrop{background:#010807dc;backdrop-filter:blur(8px)}
+#tour header,.tour-options{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#tour header button{font-size:28px;width:44px}
+#tour h3{font:500 28px var(--disp)}
+.tour-screen{margin:12px auto 18px;background:radial-gradient(ellipse,#34433f,#101e1b);border-radius:14px;padding:10px}
+.tour-screen img{height:min(48dvh,520px);object-fit:contain}
+.tour-options{justify-content:center;flex-wrap:wrap}
+.tour-options button{padding:9px 14px;border:1px solid #fff3;border-radius:30px;font-size:14px}
+.tour-options [aria-pressed=true]{color:var(--acc);border-color:currentColor}
+#tour p{margin:14px auto 18px;color:#cad6d0;max-width:55ch}
+@media(max-width:760px){.studio-card{grid-template-columns:1fr;gap:18px}.tour-options button{padding:9px 11px}.tour-screen:has(.wide) img{height:auto}}
