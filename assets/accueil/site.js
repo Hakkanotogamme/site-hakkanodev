@@ -26,7 +26,7 @@ picker.addEventListener('click',()=>{showChoice(choices.hidden);if (!choices.hid
 select.addEventListener('change',()=>{choose(select.value);picker.focus()});
 document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',()=>{
   if(viewer.open)viewer.close();
-  choose(a.dataset.type|| (a.classList.contains('question')?'Autre demande':'Site vitrine'));
+  choose(a.dataset.type|| (a.classList.contains('question')?'Autre demande':select.value));
 }));
 function phone(yes){
  frame.classList.toggle('phone',yes);
@@ -50,7 +50,7 @@ fields.forEach(el=>el.addEventListener('input',()=>el.setCustomValidity('')));
 form.addEventListener('submit',e=>{
  e.preventDefault();
  for(const el of fields)if(!el.value.trim()){el.setCustomValidity('Merci de remplir ce champ.');el.reportValidity();return;}
- const data=new FormData(form), want=select.value==='Site vitrine'?'J’aimerais recevoir une maquette gratuite pour mon site vitrine.':'Je vous contacte pour un projet de type « '+select.value+' ».';
+ const data=new FormData(form), want=select.value==='Site vitrine'?'J’aimerais recevoir une maquette gratuite pour mon site vitrine.':select.value==='Projet à définir'?'J’aimerais discuter de mon projet avec vous.':'Je vous contacte pour un projet de type « '+select.value+' ».';
  const content='Bonjour,\n\n'+want+'\n\nPrénom : '+data.get('name').trim()+'\nActivité : '+data.get('business').trim()+'\n\n'+data.get('message').trim();
  const body=encodeURIComponent(content);
  location.href='mailto:contact@hakkanodev.fr?subject='+encodeURIComponent('Hakkanodev · '+select.value)+'&body='+body;
@@ -58,3 +58,5 @@ form.addEventListener('submit',e=>{
 });
 function syncHeader(){topbar.classList.toggle('on',scrollY>12)}
 window.addEventListener('scroll',syncHeader,{passive:true});syncHeader();
+
+document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{const row=Array.from(document.querySelectorAll('#services details')).find(d=>d.querySelector('[data-type]')?.dataset.type===a.dataset.service);if(row){document.querySelectorAll('#services details').forEach(d=>d.open=d===row);}}));
