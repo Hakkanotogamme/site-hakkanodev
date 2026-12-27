@@ -364,3 +364,8 @@ html:has(#tour[open]){overflow:hidden}
 .tour-options [aria-pressed=true]{color:var(--acc);border-color:currentColor}
 #tour p{margin:14px auto 18px;color:#cad6d0;max-width:55ch}
 @media(max-width:760px){.studio-card{grid-template-columns:1fr;gap:18px}.tour-options button{padding:9px 11px}.tour-screen:has(.wide) img{height:auto}}
+.work{row-gap:clamp(45px,4.500vw,70px)}
+.shots.sy{background:linear-gradient(145deg,#8f93e8,#d9d7fa)}
+.shots.s3{background:linear-gradient(140deg,#d8f3ec,#7fc9ba)}.shots.s3 img{width:86%;transform:none;border-radius:12px}
+.shots.s4{background:linear-gradient(145deg,#0a0f24,#33407d);flex-wrap:wrap;align-content:center;gap:9px 3%}.shots.s4 img{width:86%;transform:none}.shots.s4 img+img{width:41.500%}
+.shots.s5{background:linear-gradient(145deg,#2a7bff,#b9ceff)}

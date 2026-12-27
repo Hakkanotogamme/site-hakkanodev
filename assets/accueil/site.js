@@ -64,9 +64,12 @@ document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click
 {
  const tour=document.querySelector('#tour');
  const views={
-  Yuki:[['Ordinateur','Révisez votre vocabulaire japonais sur grand écran.'],['Mobile','Profitez de quelques minutes libres pour réviser sur votre téléphone.']],
+'Caisse et gestion de boutique':[['Tableau de bord','Repérez d’un coup d’œil les impayés, les réparations en cours et le stock faible. Écran redessiné d’après l’application, chiffres fictifs.',true]],
+  Shinwa:[['Accueil','Retrouvez votre équipe et reprenez la partie où vous l’avez laissée.',true],['Combat','Choisissez vos compétences et gardez l’attaque ultime pour le bon moment.',true],['Fiche','Découvrez l’histoire de chaque héros et améliorez-le.',true]],
+  '32 sur 40':[['Accueil','Suivez votre progression dans les cinq thèmes de l’examen.'],['Correction','Comprenez votre erreur grâce à une explication courte.'],['Examen blanc','Répondez à 40 questions en 45 minutes, comme le jour de l’examen.']],
+  Yuki:[['Accueil','Voyez les révisions du jour et votre progression.'],['Leçon','Apprenez un caractère avec sa prononciation et une astuce.'],['Aventure','Avancez sur la carte en révisant.']],
   DevisPilot:[['Devis','Préparez votre devis directement chez le client.'],['Suivi','Repérez les paiements en attente depuis l’accueil.'],['Facture','Reprenez les informations du devis pour éviter une deuxième saisie.']],
-  Hakeru:[['Ordinateur','Confiez à un agent le tri des e-mails et la préparation des relances.'],['Mobile','Relisez les propositions et décidez des envois où que vous soyez.']]
+  Hakeru:[['Ordinateur','Confiez à un agent le tri des e-mails et la préparation des relances.',true],['Mobile','Relisez les propositions et décidez des envois où que vous soyez.']]
  };
  tour.querySelector('button').onclick=()=>tour.close();
  const contact=tour.querySelector('a');
@@ -86,14 +89,14 @@ document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click
    contact.dataset.type=card.querySelector('a').dataset.type;
    const picture=tour.querySelector('img');
    const options=tour.querySelector('.tour-options');
-   const buttons=views[name].map(([label,caption],i)=>{
+   const buttons=views[name].map(([label,caption,wide],i)=>{
     const button=document.createElement('button');
     button.type='button';
     button.textContent=label;
     button.onclick=()=>{
      picture.src=images[i].src;
      picture.alt=name+' · '+label;
-     picture.classList.toggle('wide',label==='Ordinateur');
+     picture.classList.toggle('wide',Boolean(wide));
      tour.querySelector('p').textContent=caption;
      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
     };
